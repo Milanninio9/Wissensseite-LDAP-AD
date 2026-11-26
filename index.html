@@ -55,13 +55,13 @@ body{margin:0;background:#f9f7ee}
 /* Register */
 #lernmappe .index{display:flex;flex-wrap:wrap;align-items:end;gap:3px;border-bottom:1.5px solid var(--ink)}
 #lernmappe .index button{font:650 14px/1.25 "DM Sans",sans-serif;color:var(--ink);background:var(--lav);border:1px solid var(--ink);border-bottom:0;border-radius:3px 14px 0 0;padding:11px 18px;cursor:pointer}
-#lernmappe .index .r2{background:var(--apr)} #lernmappe .index .r3{background:var(--sal)} #lernmappe .index .r4{background:var(--sand)} #lernmappe .index .r5{background:var(--lav)}
+#lernmappe .index .r2{background:var(--apr)} #lernmappe .index .r3{background:var(--sal)} #lernmappe .index .r4{background:var(--sand)} #lernmappe .index .r5{background:var(--lav)} #lernmappe .index .r6{background:var(--note)}
 #lernmappe .index button:hover{filter:brightness(.97)}
 #lernmappe .index button[aria-selected=true]{background:var(--blue);color:white;padding-top:15px}
 #lernmappe [hidden]{display:none}
 
 /* Blätter */
-#ldap{--tab:var(--apr)} #ad{--tab:var(--sal)} #ausprobieren{--tab:var(--sand)} #selbsttest{--tab:var(--lav)}
+#ldap{--tab:var(--apr)} #ad{--tab:var(--sal)} #ausprobieren{--tab:var(--sand)} #selbsttest{--tab:var(--lav)} #samba{--tab:var(--note)}
 #lernmappe .sheet{padding-bottom:12px}
 #lernmappe .print-title{display:none}
 #lernmappe .chap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;padding:28px 0 30px;border-bottom:1px solid var(--rule)}
@@ -139,6 +139,8 @@ body{margin:0;background:#f9f7ee}
 #lernmappe .p-apr{fill:#ff966e;stroke:var(--pen);stroke-width:1.4}
 #lernmappe .p-sal{fill:var(--sal);stroke:var(--pen);stroke-width:1.4}
 #lernmappe .p-sand{fill:var(--sand);stroke:var(--pen);stroke-width:1.4}
+#lernmappe .p-note{fill:var(--note);stroke:var(--pen);stroke-width:1.4}
+#lernmappe .i-link{fill:none;stroke:var(--pen);stroke-width:1.6;stroke-dasharray:5 4}
 #lernmappe .p-blue{fill:#5955dd;stroke:var(--pen);stroke-width:1.4}
 #lernmappe .p-shadow{fill:#45435a32}
 #lernmappe .i-mono{font:500 14px "IBM Plex Mono",monospace;fill:var(--ink)}
@@ -350,6 +352,13 @@ td.na{color:var(--muted);font-style:italic}
   #lernmappe .folder{font-size:13px}
   #lernmappe .index button{padding:8px 8px;font-size:12px}
 }
+@container (max-width: 720px){
+  #lernmappe .stacktbl thead{display:none}
+  #lernmappe .stacktbl tr{display:block;padding:9px 0;border-bottom:1px solid var(--rule)}
+  #lernmappe .stacktbl td{display:block;border:0;padding:2px 0}
+  #lernmappe .stacktbl td.k{white-space:normal;margin-bottom:2px}
+  #lernmappe .stacktbl td[data-l]::before{content:attr(data-l);display:inline-block;min-width:6.2em;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+}
 @media (prefers-reduced-motion: reduce){#lernmappe *{transition:none!important;animation:none!important}}
 
 @media print{
@@ -387,6 +396,7 @@ td.na{color:var(--muted);font-style:italic}
   #lernmappe .sources ol{font-size:7.5pt}
   #lernmappe .kiv{break-inside:avoid;margin:3mm 0 2mm;padding-top:2mm}
   #lernmappe .kitbl{font-size:7.5pt}
+  #lernmappe #samba,#lernmappe .web-only{display:none!important}
   #lernmappe a{color:#000;text-decoration:none}
 }
 
@@ -908,6 +918,7 @@ td.na{color:var(--muted);font-style:italic}
   <button type="button" role="tab" class="r1" aria-selected="true" aria-controls="grundlagen" id="reg-grundlagen">Grundlagen</button>
   <button type="button" role="tab" class="r2" aria-selected="false" aria-controls="ldap" id="reg-ldap" tabindex="-1">LDAP</button>
   <button type="button" role="tab" class="r3" aria-selected="false" aria-controls="ad" id="reg-ad" tabindex="-1">Active Directory</button>
+  <button type="button" role="tab" class="r6" aria-selected="false" aria-controls="samba" id="reg-samba" tabindex="-1">Samba</button>
   <button type="button" role="tab" class="r4" aria-selected="false" aria-controls="ausprobieren" id="reg-ausprobieren" tabindex="-1">Ausprobieren</button>
   <button type="button" role="tab" class="r5" aria-selected="false" aria-controls="selbsttest" id="reg-selbsttest" tabindex="-1">Selbsttest</button>
 </nav>
@@ -1056,7 +1067,7 @@ td.na{color:var(--muted);font-style:italic}
         <div><span class="micro">Open Source</span>
           <ul>
             <li><b>OpenLDAP</b>: klassischer LDAP-Server</li>
-            <li><b>Samba</b>: AD-kompatibler Domänencontroller unter Linux<a class="ref" href="#src-1">1</a></li>
+            <li><b>Samba</b>: AD-kompatibler Domänencontroller unter Linux<a class="ref" href="#src-1">1</a><span class="web-only"> (eigenes <a href="#samba">Kapitel Samba</a>)</span></li>
             <li><b>389 Directory Server</b>, <b>FreeIPA</b></li>
             <li><b>Univention Corporate Server</b>: an Schulen verbreitet, Support kostenpflichtig</li>
           </ul>
@@ -1470,6 +1481,186 @@ td.na{color:var(--muted);font-style:italic}
   </article>
 </section>
 
+<!-- ======================= SAMBA ======================= -->
+<section class="sheet" id="samba" role="tabpanel" aria-labelledby="reg-samba" hidden>
+  <div class="chap">
+    <div>
+      <span class="micro">Kapitel 4 · Samba</span>
+      <h2 class="chapt">AD<em>ohne Windows</em></h2>
+      <p class="intro">Kann Miras Schule eine Domäne betreiben, ohne einen Windows Server zu kaufen?</p>
+    </div>
+    <figure class="illu" aria-label="Ein Linux-Server dc01 mit Samba ist Domänencontroller der Domäne schule.example. Der Windows-PC PC-A101-01 und Miras Konto gehören zur selben Domäne.">
+      <svg viewBox="0 0 540 340" class="illu-svg" aria-hidden="true">
+        <g transform="rotate(-2 270 170)">
+          <rect x="24" y="22" width="492" height="296" rx="8" class="p-shadow" transform="translate(7 7)"/>
+          <rect x="24" y="22" width="492" height="296" rx="8" class="p-note"/>
+          <text x="44" y="50" class="i-micro">SAMBA · AD-KOMPATIBEL</text>
+          <text x="44" y="80" class="i-serif">eine Domäne, zwei Welten</text>
+          <g transform="rotate(-5 150 180)">
+            <rect x="58" y="104" width="190" height="142" rx="6" class="p-sal"/>
+            <text x="74" y="126" class="i-micro">DOMÄNENCONTROLLER</text>
+            <text x="74" y="154" class="i-mono" style="font-size:19px">dc01</text>
+            <text x="74" y="174" class="i-mono" style="font-size:12px">Linux · samba</text>
+            <rect x="74" y="186" width="158" height="18" rx="3" class="p-paper"/><circle cx="86" cy="195" r="3.5" class="p-blue"/>
+            <rect x="74" y="210" width="158" height="18" rx="3" class="p-paper"/><circle cx="86" cy="219" r="3.5" class="p-blue"/>
+          </g>
+          <path d="M254 166C272 150 284 150 300 160" class="i-link"/>
+          <g transform="rotate(6 400 170)">
+            <rect x="300" y="100" width="190" height="132" rx="6" class="p-lav"/>
+            <text x="316" y="122" class="i-micro">WINDOWS-PC</text>
+            <rect x="316" y="132" width="158" height="68" rx="4" class="p-paper"/>
+            <text x="330" y="172" class="i-mono" style="font-size:13px">PC-A101-01</text>
+            <path d="M378 200v10h34v-10" class="p-paper"/>
+          </g>
+          <rect x="58" y="254" width="430" height="50" rx="6" class="p-blue"/>
+          <text x="76" y="274" class="i-micro" style="fill:#fff">DOMÄNE</text>
+          <text x="76" y="295" class="i-mono" style="fill:#fff;font-size:18px">schule.example</text>
+          <g transform="rotate(10 382 250)"><rect x="332" y="222" width="104" height="60" rx="6" class="p-paper"/><text x="344" y="240" class="i-micro">KONTO</text><text x="344" y="270" class="i-serif" style="font-size:24px">Mira</text></g>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <article class="spread" id="samba-was">
+    <div>
+      <span class="micro qn">Abschnitt 4.1</span>
+      <h2>Was ist Samba?</h2>
+      <div class="duo">
+        <div>
+          <p><b>Samba</b> ist freie Software unter der GPLv3, die Windows-Netzwerkdienste unter Linux und Unix nachbaut. Bekannt ist es als Dateiserver per SMB. Seit <b>Samba 4.0</b> (Dezember 2012) arbeitet es auch als <b>AD-kompatibler Domänencontroller</b>, als erste freie Umsetzung der AD-Protokolle.<a class="ref" href="#src-25">25</a></p>
+          <p>Dafür bringt Samba einen eigenen <b>LDAP-Server</b> und ein <b>Kerberos-KDC</b> mit, dazu DNS und SMB für die Freigaben SYSVOL und NETLOGON.<a class="ref" href="#src-25">25</a> Windows-PCs treten einer Samba-Domäne genauso bei wie einer Windows-Domäne. Verwaltet wird mit <code>samba-tool</code> oder mit den gewohnten Windows-Verwaltungswerkzeugen (RSAT).</p>
+          <p>Samba kennt drei Rollen: <b>Domänencontroller</b>, <b>Domänenmitglied</b> (ein Linux-Server tritt per <code>winbind</code> einer AD-Domäne bei<a class="ref" href="#src-26">26</a>) und <b>eigenständiger Dateiserver</b>. Aktuell ist Samba 4.25 vom September 2026.<a class="ref" href="#src-34">34</a></p>
+        </div>
+        <figure class="fig">
+          <svg viewBox="0 0 760 300" role="img" aria-label="Der Samba-DC dc01 bündelt LDAP, Kerberos, DNS, SMB, RPC und Replikation; Windows-PC, RSAT, Linux-Server und ein zweiter DC greifen darauf zu.">
+            <defs><marker id="m10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+            <rect x="10" y="40" width="160" height="70" rx="8" class="bx"/><text x="90" y="69" text-anchor="middle" class="b">Windows-PC</text><text x="90" y="91" text-anchor="middle" class="sm">Anmeldung, GPOs</text>
+            <rect x="10" y="180" width="160" height="70" rx="8" class="bx"/><text x="90" y="209" text-anchor="middle" class="b">RSAT</text><text x="90" y="231" text-anchor="middle" class="sm">ADUC, GPMC, DNS</text>
+            <rect x="200" y="10" width="360" height="280" rx="10" class="bxs"/>
+            <text x="220" y="36" class="sm mono">DC01.SCHULE.EXAMPLE · LINUX</text>
+            <text x="220" y="58" class="b">Dienst samba-ad-dc</text>
+            <rect x="220" y="72" width="150" height="46" rx="6" class="bx"/><text x="234" y="92" class="b">LDAP</text><text x="234" y="109" class="sm mono">389 / 636</text>
+            <rect x="390" y="72" width="150" height="46" rx="6" class="bx"/><text x="404" y="92" class="b">Kerberos-KDC</text><text x="404" y="109" class="sm mono">88 / 464</text>
+            <rect x="220" y="128" width="150" height="46" rx="6" class="bx"/><text x="234" y="148" class="b">DNS</text><text x="234" y="165" class="sm mono">53</text>
+            <rect x="390" y="128" width="150" height="46" rx="6" class="bx"/><text x="404" y="148" class="b">SMB</text><text x="404" y="165" class="sm mono">445 · SYSVOL</text>
+            <rect x="220" y="184" width="150" height="46" rx="6" class="bx"/><text x="234" y="204" class="b">RPC</text><text x="234" y="221" class="sm mono">135</text>
+            <rect x="390" y="184" width="150" height="46" rx="6" class="bx"/><text x="404" y="204" class="b">Replikation</text><text x="404" y="221" class="sm mono">DRS</text>
+            <rect x="220" y="242" width="320" height="34" rx="6" class="bxc"/><text x="380" y="264" text-anchor="middle" class="mono wt">sam.ldb · Verzeichnisdatenbank</text>
+            <rect x="590" y="40" width="160" height="70" rx="8" class="bx"/><text x="670" y="69" text-anchor="middle" class="b">Linux-Server</text><text x="670" y="91" text-anchor="middle" class="sm">winbind / sssd</text>
+            <rect x="590" y="180" width="160" height="70" rx="8" class="bx"/><text x="670" y="209" text-anchor="middle" class="b">dc02</text><text x="670" y="231" text-anchor="middle" class="sm">zweiter DC</text>
+            <path d="M172 75H197" class="ln" marker-end="url(#m10)"/><path d="M172 215H197" class="ln" marker-end="url(#m10)"/>
+            <path d="M588 75H563" class="ln" marker-end="url(#m10)"/><path d="M565 215H586" class="ln dash" marker-start="url(#m10)" marker-end="url(#m10)"/>
+          </svg>
+          <figcaption>Ein Samba-DC bietet dieselben Dienste und Ports wie ein Windows-DC. Die Clients merken keinen Unterschied.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <aside class="note"><span class="micro">Merke</span>Samba = Active Directory ohne Windows Server. Für die PCs sieht der DC aus wie ein Windows-DC.</aside>
+  </article>
+
+  <article class="spread" id="samba-vergleich">
+    <div>
+      <span class="micro qn">Abschnitt 4.2</span>
+      <h2>Was unterscheidet Samba von Windows AD DS?</h2>
+      <div class="tablewrap"><table class="tbl stacktbl">
+        <thead><tr><th scope="col">Merkmal</th><th scope="col">Windows Server AD DS</th><th scope="col">Samba AD DC</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Betriebssystem</td><td data-l="Windows">Windows Server</td><td data-l="Samba">Linux, z.&nbsp;B. Debian oder Ubuntu</td></tr>
+          <tr><td class="k">Lizenz</td><td data-l="Windows">Server-Lizenz und CALs</td><td data-l="Samba">frei (GPLv3), keine CALs</td></tr>
+          <tr><td class="k">Datenbank</td><td data-l="Windows"><code>ntds.dit</code></td><td data-l="Samba"><code>sam.ldb</code></td></tr>
+          <tr><td class="k">Kerberos</td><td data-l="Windows">Windows-KDC</td><td data-l="Samba">Heimdal (mitgeliefert) oder MIT Kerberos</td></tr>
+          <tr><td class="k">DNS</td><td data-l="Windows">Windows-DNS-Server</td><td data-l="Samba">eingebauter DNS oder BIND 9<a class="ref" href="#src-27">27</a></td></tr>
+          <tr><td class="k">Funktionsebene</td><td data-l="Windows">bis 2025</td><td data-l="Samba">Standard 2008 R2, seit Version 4.19 auf 2016 vorbereitet<a class="ref" href="#src-29">29</a><a class="ref" href="#src-30">30</a></td></tr>
+          <tr><td class="k">SYSVOL-Replikation</td><td data-l="Windows">automatisch (DFS-R)</td><td data-l="Samba">nicht eingebaut, Umweg über rsync<a class="ref" href="#src-28">28</a></td></tr>
+          <tr><td class="k">Domänen je Forest</td><td data-l="Windows">beliebig viele, mit Bäumen und Kinddomänen</td><td data-l="Samba">genau eine<a class="ref" href="#src-31">31</a></td></tr>
+          <tr><td class="k">Verwaltung</td><td data-l="Windows">Server-Manager, PowerShell, RSAT</td><td data-l="Samba"><code>samba-tool</code>, RSAT vom Windows-PC</td></tr>
+        </tbody>
+      </table></div>
+      <p>Das Wichtigste ist gleich: LDAP, Kerberos, DNS, Gruppenrichtlinien und FSMO-Rollen funktionieren wie in Kapitel 2 und 3 beschrieben. Samba-DCs und Windows-DCs können sogar in derselben Domäne zusammenarbeiten.<a class="ref" href="#src-25">25</a></p>
+    </div>
+    <aside class="note"><span class="micro">Eselsbrücke</span>Gleiche Sprache (Protokolle), anderes Betriebssystem, kleinere Ausstattung.</aside>
+  </article>
+
+  <article class="spread" id="samba-einrichten">
+    <div>
+      <span class="micro qn">Abschnitt 4.3</span>
+      <h2>Wie richtet man einen Samba-DC ein?</h2>
+      <p>Vorher braucht der Server eine <b>feste IP-Adresse</b>, einen vollständigen Namen wie <code>dc01.schule.example</code> und eine <b>synchrone Uhr</b>, weil Kerberos größere Zeitabweichungen ablehnt. Als DNS-Server trägt er sich selbst ein.<a class="ref" href="#src-27">27</a> Unter Ubuntu oder Debian sieht die Einrichtung so aus:</p>
+      <pre># 1. Pakete installieren, Beispielkonfiguration beiseitelegen
+sudo apt install samba-ad-dc krb5-user bind9-dnsutils
+sudo mv /etc/samba/smb.conf /etc/samba/smb.conf.orig
+
+# 2. Domäne anlegen (provisionieren)
+sudo samba-tool domain provision --server-role=dc \
+  --realm=SCHULE.EXAMPLE --domain=SCHULE \
+  --dns-backend=SAMBA_INTERNAL --use-rfc2307
+
+# 3. Kerberos-Konfiguration übernehmen, DC-Dienst starten
+sudo cp /var/lib/samba/private/krb5.conf /etc/krb5.conf
+sudo systemctl disable --now smbd nmbd winbind
+sudo systemctl unmask samba-ad-dc
+sudo systemctl enable --now samba-ad-dc
+
+# 4. Prüfen: SRV-Eintrag, Kerberos-Ticket, Funktionsebene
+host -t SRV _ldap._tcp.schule.example
+kinit administrator &amp;&amp; klist
+samba-tool domain level show</pre>
+      <p><code>--realm</code> ist der Kerberos-Bereich, also der DNS-Name in Großbuchstaben. <code>--domain</code> ist der kurze NetBIOS-Name. <code>--use-rfc2307</code> legt Unix-Attribute wie <code>uidNumber</code> im AD ab, damit Linux-Rechner überall dieselben Benutzer-IDs sehen. <code>SAMBA_INTERNAL</code> ist der eingebaute DNS; wer schon BIND betreibt, wählt <code>BIND9_DLZ</code>.<a class="ref" href="#src-27">27</a></p>
+      <p>Danach tritt <code>PC-A101-01</code> wie gewohnt bei: DNS-Server auf <code>10.10.0.10</code> stellen, dann <code>Add-Computer -DomainName schule.example</code> und neu starten.</p>
+    </div>
+    <aside class="note"><span class="micro">Merke</span>Provisionieren heißt: Domäne anlegen. Es entspricht <code>Install-ADDSForest</code> unter Windows.</aside>
+  </article>
+
+  <article class="spread" id="samba-verwalten">
+    <div>
+      <span class="micro qn">Abschnitt 4.4</span>
+      <h2>Wie verwaltet man eine Samba-Domäne?</h2>
+      <p>Fast alles erledigt <code>samba-tool</code> auf der Kommandozeile.<a class="ref" href="#src-32">32</a> Die Befehle entsprechen den PowerShell-Befehlen und Werkzeugen unter Windows:</p>
+      <div class="tablewrap"><table class="tbl stacktbl">
+        <thead><tr><th scope="col">Aufgabe</th><th scope="col">Windows</th><th scope="col">Samba</th></tr></thead>
+        <tbody>
+          <tr><td class="k">Benutzer anlegen</td><td data-l="Windows"><code>New-ADUser</code></td><td data-l="Samba"><code>samba-tool user add mira.kaya</code></td></tr>
+          <tr><td class="k">Benutzer auflisten</td><td data-l="Windows"><code>Get-ADUser -Filter *</code></td><td data-l="Samba"><code>samba-tool user list</code></td></tr>
+          <tr><td class="k">Gruppe füllen</td><td data-l="Windows"><code>Add-ADGroupMember</code></td><td data-l="Samba"><code>samba-tool group addmembers GG_Lernende mira.kaya</code></td></tr>
+          <tr><td class="k">OU anlegen</td><td data-l="Windows"><code>New-ADOrganizationalUnit</code></td><td data-l="Samba"><code>samba-tool ou add "OU=Lernende"</code></td></tr>
+          <tr><td class="k">FSMO-Rollen</td><td data-l="Windows"><code>netdom query fsmo</code></td><td data-l="Samba"><code>samba-tool fsmo show</code></td></tr>
+          <tr><td class="k">Funktionsebene</td><td data-l="Windows"><code>Get-ADDomain</code></td><td data-l="Samba"><code>samba-tool domain level show</code></td></tr>
+          <tr><td class="k">DNS-Eintrag</td><td data-l="Windows"><code>Add-DnsServerResourceRecordA</code></td><td data-l="Samba"><code>samba-tool dns add dc01 schule.example pc-a101-01 A 10.10.20.31</code></td></tr>
+          <tr><td class="k">Replikation</td><td data-l="Windows"><code>repadmin /showrepl</code></td><td data-l="Samba"><code>samba-tool drs showrepl</code></td></tr>
+          <tr><td class="k">GPOs auflisten</td><td data-l="Windows"><code>Get-GPO -All</code></td><td data-l="Samba"><code>samba-tool gpo listall</code></td></tr>
+        </tbody>
+      </table></div>
+      <p>Wer lieber klickt, installiert auf einem Windows-PC die RSAT. „Active Directory-Benutzer und&nbsp;-Computer“, die Gruppenrichtlinienverwaltung und die DNS-Konsole arbeiten direkt mit dem Samba-DC.<a class="ref" href="#src-25">25</a></p>
+    </div>
+    <aside class="note"><span class="micro">Am Beispiel</span>Miras Konto entsteht mit <code>samba-tool user add mira.kaya</code>. Anmelden kann sie sich trotzdem an jedem Windows-PC der Schule.</aside>
+  </article>
+
+  <article class="spread" id="samba-grenzen">
+    <div>
+      <span class="micro qn">Abschnitt 4.5</span>
+      <h2>Wo liegen die Grenzen?</h2>
+      <ul class="list">
+        <li><b>Funktionsebene:</b> Eine neue Samba-Domäne startet mit 2008 R2. Höhere Ebenen lassen sich einstellen, aber nicht alle Kerberos-Neuerungen von Windows Server sind umgesetzt.<a class="ref" href="#src-29">29</a> Seit Version 4.19 bereitet Samba neue Domänen auf 2016 vor.<a class="ref" href="#src-30">30</a></li>
+        <li><b>SYSVOL:</b> Samba repliziert den SYSVOL-Ordner mit den Gruppenrichtlinien nicht, weder per DFS-R noch per FRS. Bei mehreren DCs hilft ein rsync-Auftrag, und GPOs werden nur auf einem DC bearbeitet.<a class="ref" href="#src-28">28</a></li>
+        <li><b>Eine Domäne:</b> Kinddomänen und mehrere Domänen in einem Forest unterstützt der Samba-DC nicht.<a class="ref" href="#src-31">31</a> Vertrauensstellungen zu anderen Domänen und Forests gehen in beide Richtungen, aber ohne SID-Filterung.<a class="ref" href="#src-33">33</a></li>
+        <li><b>Windows-Zusatzrollen:</b> Dienste wie die Zertifikatsdienste (AD CS) oder AD FS gibt es nur unter Windows Server.</li>
+        <li><b>Sicherheit:</b> Aktuelle Versionen stellen Kerberos-Tickets ab Funktionsebene 2008 nur noch mit AES aus.<a class="ref" href="#src-34">34</a> Fehlerbehebungen erscheinen etwa monatlich.<a class="ref" href="#src-26">26</a></li>
+      </ul>
+    </div>
+    <aside class="note"><span class="micro">Merke</span>Samba passt gut zu einer einzelnen Domäne. Wer viele Domänen oder die neuesten Funktionsebenen braucht, nimmt Windows Server.</aside>
+  </article>
+
+  <article class="spread" id="samba-schule">
+    <div>
+      <span class="micro qn">Abschnitt 4.6</span>
+      <h2>Wie nutzen Schulen Samba?</h2>
+      <p>An deutschen Schulen ist <b>UCS@school</b> von Univention verbreitet. Es baut auf dem Univention Corporate Server auf und verwaltet die Konten vieler Schulen zentral beim Schulträger; Schülerdaten kommen per Import aus der Schulverwaltung.<a class="ref" href="#src-35">35</a> Ein lokaler Schulserver stellt die AD-kompatiblen Domänendienste bereit.<a class="ref" href="#src-35">35</a> Technisch ist das ein Samba-DC.<a class="ref" href="#src-36">36</a></p>
+      <p>Für Mira ändert sich nichts: Sie meldet sich an <code>PC-A101-01</code> an, Kerberos stellt ihr ein Ticket aus, die Gruppenrichtlinien greifen. Ob der DC unter Windows oder Linux läuft, sieht sie nicht.</p>
+    </div>
+    <aside class="note"><span class="micro">Am Beispiel</span>Schulträger: zentraler UCS-Server. Schule: Schulserver mit Samba. Raum A101: Windows-PCs in der Domäne.</aside>
+  </article>
+</section>
+
 <!-- ======================= AUSPROBIEREN ======================= -->
 <section class="sheet" id="ausprobieren" role="tabpanel" aria-labelledby="reg-ausprobieren" hidden>
   <article class="spread">
@@ -1621,6 +1812,18 @@ td.na{color:var(--muted);font-style:italic}
     <li id="src-22">Microsoft: <a href="https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/">[MS-ADTS] Active Directory Technical Specification</a></li>
     <li id="src-23">IETF: <a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 – Domain Names</a> (1987)</li>
     <li id="src-24">Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing">LDAP signing and channel binding</a></li>
+    <li id="src-25" class="web-only">Samba Team: <a href="https://www.samba.org/samba/news/releases/4.0.0.html">Samba 4.0 – The First Free Software Active Directory Compatible Server</a> (2012)</li>
+    <li id="src-26" class="web-only">Samba Team: <a href="https://www.samba.org/samba/latest_news.html">Latest News</a></li>
+    <li id="src-27" class="web-only">Ubuntu Server Docs: <a href="https://ubuntu.com/server/docs/how-to/samba/provision-samba-ad-controller/">Provisioning a Samba Active Directory Domain Controller</a></li>
+    <li id="src-28" class="web-only">SambaWiki: <a href="https://wiki.samba.org/index.php/SysVol_replication_(DFS-R)">SysVol replication (DFS-R)</a></li>
+    <li id="src-29" class="web-only">SambaWiki: <a href="https://wiki.samba.org/index.php/Raising_the_functional_levels">Raising the Functional Levels</a></li>
+    <li id="src-30" class="web-only">Samba Team: <a href="https://www.samba.org/samba/history/samba-4.19.0.html">Release Notes Samba 4.19.0</a> (2023)</li>
+    <li id="src-31" class="web-only">Bartlett, A. (Samba Team): <a href="https://lists.samba.org/archive/samba/2016-September/202934.html">Create new child windows domain in existing samba forest</a>, Mailingliste (2016)</li>
+    <li id="src-32" class="web-only">Samba Team: <a href="https://www.samba.org/samba/docs/current/man-html/samba-tool.8.html">samba-tool(8)</a>, Version 4.25</li>
+    <li id="src-33" class="web-only">SambaWiki: <a href="https://wiki.samba.org/index.php/Active_Directory_Trusts">Active Directory Trusts</a></li>
+    <li id="src-34" class="web-only">Samba Team: <a href="https://www.samba.org/samba/history/samba-4.25.0.html">Release Notes Samba 4.25.0</a> (2026)</li>
+    <li id="src-35" class="web-only">Univention: <a href="https://univention.de/wp-content/uploads/2024/04/factsheet_ucsatschool_de_web.pdf">UCS@school – Factsheet</a> (2024)</li>
+    <li id="src-36" class="web-only">Univention: <a href="https://docs.software-univention.de/manual/5.0/en/windows/samba-domain.html">UCS-Handbuch: Operation of a Samba domain based on Active Directory</a></li>
   </ol>
   <section class="kiv" id="ki-verzeichnis" aria-labelledby="ki-h">
     <h2 class="micro" id="ki-h">KI-Verzeichnis · eingesetzte KI-Werkzeuge</h2>
@@ -1629,6 +1832,7 @@ td.na{color:var(--muted);font-style:italic}
       <tbody>
         <tr><td class="k">Claude (Anthropic)</td><td class="k">Opus</td><td>„Verwende diese Dokumente und baue eine Lernwebsite im Stil eines Lehrbuches. Dabei soll es verschiedene Tabs geben zu LDAP, AD und Grundlagen.“</td></tr>
         <tr><td class="k">Claude (Anthropic)</td><td class="k">Fable</td><td>„Baue einen weiteren Tab, wo ein Server und ein PC simuliert werden, um das AD selber zu erkunden. Verwende dabei die Produkte von Windows und simuliere sie umfänglich. Der Rechner soll sich dann realistisch wie im AD verhalten. Baue einen Aufgabenpfad, um dieses zu erkunden.“</td></tr>
+        <tr><td class="k">Claude (Anthropic)</td><td class="k">Opus</td><td>„Baue einen weiteren Tab ein und gehe auf die Linux-Variante Samba ein und erkläre sie.“</td></tr>
       </tbody>
     </table></div>
   </section>
